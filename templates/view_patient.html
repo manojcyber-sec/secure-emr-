@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Details - Secure EMR</title>
+</head>
+<body>
+
+<h2>Patient Details</h2>
+
+<p><strong>Name:</strong> {{ patient["name"] }}</p>
+<p><strong>Age:</strong> {{ patient["age"] }}</p>
+<p><strong>Diagnosis:</strong> {{ diagnosis }}</p>
+<p><strong>Prescription:</strong> {{ prescription }}</p>
+<p><strong>Last Modified By:</strong> {{ patient["last_modified_by"] }}</p>
+
+{% if valid %}
+    <p style="color:green;"><strong>Signature Status:</strong> Valid ✓</p>
+{% else %}
+    <p style="color:red;"><strong>Signature Status:</strong> Invalid ⚠ (Data Tampered)</p>
+{% endif %}
+
+<br>
+<a href="/patients">Back to Patient List</a>
+
+</body>
+</html>

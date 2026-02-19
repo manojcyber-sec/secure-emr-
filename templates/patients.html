@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient List - Secure EMR</title>
+</head>
+<body>
+
+<h2>Patient List</h2>
+
+<table border="1" cellpadding="8">
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Action</th>
+</tr>
+
+{% for p in patients %}
+<tr>
+    <td>{{ p["id"] }}</td>
+    <td>{{ p["name"] }}</td>
+    <td>{{ p["age"] }}</td>
+    <td>
+        <a href="/view_patient/{{ p['id'] }}">View</a>
+
+        {% if role == "doctor" %}
+        | <a href="/update_patient/{{ p['id'] }}">Update</a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+<a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

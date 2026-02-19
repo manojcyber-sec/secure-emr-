@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audit Logs - Secure EMR</title>
+</head>
+<body>
+
+<h2>Audit Logs</h2>
+
+{% if logs %}
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Log Entry</th>
+        </tr>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No logs available.</p>
+{% endif %}
+
+<br>
+<a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>
